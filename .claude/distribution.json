@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "version_note": "分发清单版本。资产按『技能名 / 命令名』声明，不逐文件列——文件级信息由 tools/skill_installer.py 安装时实扫 .claude/ 目录得出，避免清单腐烂。改档位划分时升版本号。",
+  "source": "AutoPlayQA",
+  "placeholder": {
+    "python": "<python>",
+    "note": "入库技能文档里的解释器统一写成 <python> 占位符，不写任何一台机器的绝对路径。安装时传 --python <解释器路径> 可把文本文件里的占位符替换成目标机的真实解释器；不传则原样保留占位符。"
+  },
+  "local_only": {
+    "note": "本机 harness 资产：不入库、不参与分发的私有技能 / 命令（AI 开发工作流、文档同步之类）写在这里。本仓库入库的 .claude 资产全部已配档位，所以两个列表都是空的；fork 出去后按 .gitignore 白名单留本地的资产补进来，`skill_installer list` 就会把它们和『漏配档位』区分开——只有真漏配才报警告。",
+    "skills": [],
+    "commands": []
+  },
+  "profiles": {
+    "authoring": {
+      "description": "任务编写线：从零写任务 / 改旧任务 / 观察用户操作录制 / 智能体自探自录，产出识别门控任务 JSON。",
+      "skills": ["author-task", "edit-task", "live-record", "explore-task"],
+      "commands": []
+    },
+    "babysit": {
+      "description": "看护跑：无人值守跑含 agent 交接节点的长任务，轮询—交接—续跑—汇总 findings。",
+      "skills": ["babysit-run"],
+      "commands": ["babysit"]
+    },
+    "qa-report": {
+      "description": "冒烟汇报：findings 分诊成缺陷、抽证据成包、生成固定版式 HTML + Markdown 缺陷报告。",
+      "skills": ["smoke-report"],
+      "commands": ["smoke-report"]
+    },
+    "lint": {
+      "description": "项目语义 linter：抓 ruff/mypy 查不到的项目级违规（库模块 print、测试直连 subprocess、LLM 依赖、裸 except）。",
+      "skills": ["project-lint"],
+      "commands": []
+    },
+    "full": {
+      "description": "以上全部——完整的入库技能资产集。",
+      "includes": ["authoring", "babysit", "qa-report", "lint"],
+      "skills": [],
+      "commands": []
+    }
+  }
+}

@@ -1,0 +1,21 @@
+PyYAML>=6.0.0
+Pillow>=10.0.0
+numpy>=1.26.0
+rapidocr-onnxruntime>=1.3.0
+onnxruntime>=1.16.0
+opencv-python>=4.8.0
+av>=12.0.0
+mcp>=1.0.0
+# findings 通知推送（core/notifier.py：把 run summary POST 给飞书机器人/webhook）。
+# 只在配置了 findings.notifiers 时用得上；缺包不报错——notifier 模块懒 import，
+# 探测不到就打一条日志并降级为"不推送"，其余功能不受影响。
+requests>=2.31.0
+pytest>=8.0.0
+
+# --- PipelineEditor 后端（pipeline_editor/，可视化任务编排器）---
+# 编辑器与框架共用同一个 Python 环境（backend 直接 import task/ perception/），
+# 所以它的依赖并入这里，一条 pip install 装齐。只跑 CLI / MCP 时用不到这三个，
+# 但仓库根一条 `pytest` 会连 pipeline_editor/tests 一起跑，那批用例需要 fastapi。
+fastapi
+uvicorn[standard]
+websockets
